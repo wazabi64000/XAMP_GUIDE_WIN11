@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Désinstallation et réinstallation propre de WAMP, Laragon, XAMPP</title>
+<style>
+  /* Styles par défaut */
+  body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+    color: #2c3e50;
+    padding: 2em;
+    line-height: 1.6;
+    max-width: 900px;
+    margin: auto;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  h1, h2 {
+    color: #1a252f;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 0.3em;
+  }
+  h3 {
+    color: #34495e;
+    margin-top: 1.5em;
+  }
+  ul, ol {
+    margin-left: 2em;
+    margin-bottom: 1em;
+  }
+  code {
+    background-color: #eef;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 90%;
+    font-family: Consolas, monospace;
+  }
+  pre {
+    background-color: #f4f4f4;
+    border-left: 3px solid #ccc;
+    padding: 10px;
+    overflow-x: auto;
+    margin: 0 0 1em 2em;
+    font-family: Consolas, monospace;
+    font-size: 90%;
+  }
+  a {
+    color: #2980b9;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  .warning {
+    color: #b33;
+    font-weight: bold;
+  }
+
+  /* Boutons en haut */
+  #controls {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: #eee;
+    padding: 8px 12px;
+    border-radius: 8px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    z-index: 999;
+    font-size: 0.9rem;
+  }
+  #controls button {
+    margin-left: 10px;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  #controls button:focus {
+    outline: 2px solid #555;
+  }
+  #btn-contrast {
+    background-color: #222;
+    color: white;
+  }
+  #btn-daltonien {
+    background-color: #2980b9;
+    color: white;
+  }
+
+  /* Mode contraste élevé */
+  .high-contrast {
+    background-color: black !important;
+    color: white !important;
+  }
+  .high-contrast h1, 
+  .high-contrast h2, 
+  .high-contrast h3 {
+    border-color: white !important;
+    color: white !important;
+  }
+  .high-contrast a {
+    color: #00ffff !important; /* cyan vif */
+  }
+  .high-contrast code {
+    background-color: black !important;
+    color: #0f0 !important; /* vert vif */
+    border: 1px solid #0f0 !important;
+  }
+  .high-contrast pre {
+    background-color: black !important;
+    border-left: 3px solid #0f0 !important;
+    color: #0f0 !important;
+  }
+  .high-contrast .warning {
+    color: #ff4444 !important;
+  }
+  .high-contrast #controls {
+    background: #111 !important;
+  }
+  .high-contrast #controls button {
+    background-color: #555 !important;
+    color: white !important;
+  }
+  .high-contrast #btn-contrast {
+    background-color: #000 !important;
+    color: #0f0 !important;
+  }
+  .high-contrast #btn-daltonien {
+    background-color: #006666 !important;
+    color: #0ff !important;
+  }
+
+  /* Mode daltonien (couleurs adaptées) */
+  .daltonien {
+    background-color: #f0f0e8 !important;
+    color: #222 !important;
+  }
+  .daltonien h1, 
+  .daltonien h2, 
+  .daltonien h3 {
+    color: #20435c !important;
+    border-color: #a6b9cc !important;
+  }
+  .daltonien a {
+    color: #004d99 !important;
+  }
+  .daltonien code {
+    background-color: #d9e2ec !important;
+    color: #003366 !important;
+    border: 1px solid #003366 !important;
+  }
+  .daltonien pre {
+    background-color: #d9e2ec !important;
+    border-left: 3px solid #003366 !important;
+    color: #003366 !important;
+  }
+  .daltonien .warning {
+    color: #cc3300 !important;
+  }
+  .daltonien #controls {
+    background: #e2e8f0 !important;
+  }
+  .daltonien #controls button {
+    background-color: #6b9ac4 !important;
+    color: white !important;
+  }
+  .daltonien #btn-contrast {
+    background-color: #335d7e !important;
+  }
+  .daltonien #btn-daltonien {
+    background-color: #004080 !important;
+  }
+</style>
+</head>
+<body>
+
+  <div id="controls" role="region" aria-label="Options d'accessibilité">
+    <button id="btn-contrast" aria-pressed="false" aria-label="Activer mode contraste élevé">Contraste élevé</button>
+    <button id="btn-daltonien" aria-pressed="false" aria-label="Activer mode daltonien">Mode daltonien</button>
+  </div>
+
+  <h1>Désinstallation et réinstallation propre de WAMP, Laragon, XAMPP</h1>
+
+  <section>
+    <h2>1. Vérifier quel environnement est installé</h2>
+    <p>Avant toute chose, il faut identifier quel environnement est installé sur votre PC :</p>
+    <ul>
+      <li><strong>WAMP</strong> : Dossier par défaut <code>C:\wamp64</code> ou <code>C:\wamp</code>, icône verte/orange dans la barre système.</li>
+      <li><strong>Laragon</strong> : Dossier par défaut <code>C:\laragon</code>, icône bleue dans la barre système.</li>
+      <li><strong>XAMPP</strong> : Dossier par défaut <code>C:\xampp</code>, panneau de contrôle <code>xampp-control.exe</code>.</li>
+    </ul>
+    <p>Repérez ce que vous avez installé avant de commencer.</p>
+  </section>
+
+  <section>
+    <h2>2. Fermer tous les services en cours</h2>
+    <p>Avant de désinstaller, il faut arrêter tous les services web et bases de données pour éviter les conflits :</p>
+    <ul>
+      <li><strong>WAMP</strong> : Cliquez gauche sur l'icône WAMP dans la barre système, puis <em>Arrêter tous les services</em>. Cela stoppe Apache, MySQL et d'autres services liés.</li>
+      <li><strong>Laragon</strong> : Clic droit sur l'icône Laragon, puis <em>Stop All</em>. Laragon arrête Apache/Nginx, MySQL/MariaDB et tous les services associés.</li>
+      <li><strong>XAMPP</strong> : Ouvrez <code>xampp-control.exe</code> et cliquez sur "Stop" à côté d’Apache, MySQL et tout autre service actif.</li>
+    </ul>
+    <p><strong>Important :</strong> Fermez complètement le programme ensuite (clic droit sur l’icône > Quitter) pour s’assurer qu’aucun processus ne tourne en arrière-plan.</p>
+
+    <h3>Pourquoi stopper les services ?</h3>
+    <p>Ces services occupent des ports réseau (comme le port 80 pour Apache ou 3306 pour MySQL). S’ils tournent lors de la désinstallation, vous risquez des erreurs et des fichiers verrouillés.</p>
+  </section>
+
+  <section>
+    <h2>3. Désinstaller proprement l’environnement</h2>
+
+    <h3>3.1 Utiliser le panneau "Programmes et fonctionnalités"</h3>
+    <ol>
+      <li>Ouvrez <strong>Paramètres &gt; Applications &gt; Applications et fonctionnalités</strong> ou tapez <code>appwiz.cpl</code> dans <code>Win + R</code> puis <em>Entrée</em>.</li>
+      <li>Dans la liste, trouvez <strong>WAMP</strong>, <strong>Laragon</strong> ou <strong>XAMPP</strong>.</li>
+      <li>Sélectionnez-le et cliquez sur <strong>Désinstaller</strong>.</li>
+      <li>Suivez les instructions à l’écran pour terminer la désinstallation.</li>
+    </ol>
+
+    <h3>3.2 Nettoyage approfondi avec Revo Uninstaller (recommandé)</h3>
+    <ol>
+      <li>Téléchargez et installez <a href="https://download.revouninstaller.com/download/RevoUninProSetup.exe" target="_blank" rel="noopener">Revo Uninstaller</a>.</li>
+      <li>Exécutez Revo en mode administrateur (clic droit > Exécuter en tant qu'administrateur).</li>
+      <li>Sélectionnez votre environnement (WAMP, Laragon ou XAMPP) dans la liste des programmes.</li>
+      <li>Cliquez sur <strong>Désinstaller</strong>.</li>
+      <li>Une fois la désinstallation terminée, choisissez le <strong>Mode Avancé</strong> pour rechercher et supprimer les fichiers et entrées de registre résiduels.</li>
+    </ol>
+    <p><em>Cette étape assure une suppression complète, évitant les conflits lors d’une réinstallation.</em></p>
+  </section>
+
+  <section>
+    <h2>4. Supprimer manuellement les fichiers et dossiers restants</h2>
+    <p>Malgré la désinstallation, certains fichiers peuvent subsister. Il faut les supprimer manuellement :</p>
+
+    <pre>
+C:\wamp64
+C:\wamp
+C:\laragon
+C:\xampp
+C:\Program Files\MySQL
+C:\ProgramData\MySQL
+C:\Users\[VotreNom]\AppData\Roaming\MySQL
+C:\Users\[VotreNom]\AppData\Local\MySQL
+C:\Users\[VotreNom]\AppData\Local\Temp\xampp
+    </pre>
+
+    <p class="warning">⚠️ Remplacez <code>[VotreNom]</code> par votre nom d'utilisateur Windows.</p>
+    <p><strong>Astuce :</strong> Supprimez aussi les fichiers de configuration personnalisés ou projets si vous souhaitez un nettoyage total. Sinon, sauvegardez-les d’abord.</p>
+  </section>
+
+  <section>
+    <h2>5. Afficher les fichiers et dossiers cachés</h2>
+    <ol>
+      <li>Ouvrez l’Explorateur de fichiers.</li>
+      <li>Dans l’onglet <strong>Affichage</strong> (ou <strong>Vue</strong> sous Windows 11), cochez la case <strong>Éléments masqués</strong>.</li>
+      <li>Cela permet de voir et supprimer les dossiers cachés comme <code>AppData</code> ou <code>ProgramData</code>.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>6. Vérifier et libérer les ports réseau utilisés (optionnel mais conseillé)</h2>
+    <p>Si vous rencontrez des problèmes pour démarrer Apache ou MySQL après réinstallation, il est possible que les ports réseau soient encore bloqués.</p>
+    <ol>
+      <li>Ouvrez l’invite de commande : <code>Win + R</code>, tapez <code>cmd</code>, puis <em>Entrée</em>.</li>
+      <li>Vérifiez si le port 80 (Apache) est utilisé :
+        <pre>netstat -aon | findstr :80</pre>
+      </li>
+      <li>Vérifiez si le port 3306 (MySQL) est utilisé :
+        <pre>netstat -aon | findstr :3306</pre>
+      </li>
+      <li>Si une ligne apparaît, notez le dernier numéro (PID) sur cette ligne.</li>
+      <li>Identifiez le programme utilisant ce PID :
+        <pre>tasklist /FI "PID eq [numéro_PID]"</pre>
+      </li>
+      <li>Si c’est un service Windows ou un logiciel (ex. IIS, Skype), vous pouvez :
+        <ul>
+          <li>Arrêter le service via <code>services.msc</code> (Win + R puis tapez <code>services.msc</code>).</li>
+          <li>Arrêter ou quitter l’application concernée.</li>
+        </ul>
+      </li>
+    </ol>
+    <p><strong>Note :</strong> Le service <code>World Wide Web Publishing Service</code> (IIS) peut bloquer le port 80. Pensez à le désactiver si besoin.</p>
+  </section>
+
+  <section>
+    <h2>7. Redémarrer l’ordinateur</h2>
+    <p>Après suppression complète, redémarrez votre PC. Cela libère tous les fichiers, nettoie les processus en mémoire et prépare le système pour la réinstallation.</p>
+  </section>
+
+  <section>
+    <h2>8. Réinstallation propre</h2>
+    <p>Choisissez ensuite l’environnement que vous souhaitez utiliser et suivez ces conseils détaillés :</p>
+
+    <h3>8.1 Installation WAMP</h3>
+    <ul>
+      <li>Téléchargez la dernière version stable sur le site officiel : <a href="http://www.wampserver.com/" target="_blank" rel="noopener">http://www.wampserver.com/</a></li>
+      <li>Installez en mode administrateur (clic droit > Exécuter en tant qu’administrateur).</li>
+      <li>Choisissez un dossier simple comme <code>C:\wamp64</code>.</li>
+      <li>Lors de l’installation, si un pare-feu ou antivirus demande l’autorisation pour Apache ou MySQL, acceptez.</li>
+      <li>Après installation, lancez WAMP et vérifiez que l’icône devient verte (tout fonctionne).</li>
+    </ul>
+
+    <h3>8.2 Installation Laragon</h3>
+    <ul>
+      <li>Téléchargez Laragon : <a href="https://laragon.org/" target="_blank" rel="noopener">https://laragon.org/</a></li>
+      <li>Installez dans <code>C:\laragon</code>, idéalement en mode portable (pas de service Windows).</li>
+      <li>Démarrez Laragon et lancez tous les services avec <em>Start All</em>.</li>
+      <li>Laragon est très léger et compatible avec plusieurs versions de PHP et bases de données.</li>
+    </ul>
+
+    <h3>8.3 Installation XAMPP</h3>
+    <ul>
+      <li>Téléchargez XAMPP : <a href="https://www.apachefriends.org/fr/index.html" target="_blank" rel="noopener">https://www.apachefriends.org/fr/index.html</a></li>
+      <li>Installez en mode administrateur.</li>
+      <li>Évitez d’installer dans un dossier avec espaces (exemple : <code>C:\xampp</code> est parfait).</li>
+      <li>Ouvrez <code>xampp-control.exe</code> et démarrez Apache et MySQL.</li>
+      <li>Si des alertes apparaissent concernant des ports bloqués, suivez la procédure de vérification des ports indiquée au point 6.</li>
+    </ul>
+  </section>
+
+  <section>
+  <h2>10. Donner les permissions sous Windows 11 à XAMPP, WAMP ou Laragon</h2>
+  <p>Pour que votre environnement local fonctionne correctement sous Windows 11, il est essentiel de donner les bonnes permissions aux programmes :</p>
+
+  <h3>10.1 Exécuter en mode administrateur</h3>
+  <ul>
+    <li>Cliquez droit sur le raccourci ou l’exécutable (<code>xampp-control.exe</code>, <code>wampmanager.exe</code>, ou <code>laragon.exe</code>).</li>
+    <li>Sélectionnez <strong>Exécuter en tant qu’administrateur</strong>. Cela permet aux programmes de lancer des services comme Apache et MySQL qui nécessitent des droits élevés.</li>
+    <li>Pour éviter de répéter cette opération à chaque lancement :
+      <ul>
+        <li>Clic droit > <em>Propriétés</em> > onglet <em>Compatibilité</em>.</li>
+        <li>Cochez <strong>Exécuter ce programme en tant qu’administrateur</strong>.</li>
+        <li>Validez avec <em>OK</em>.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>10.2 Autoriser l’accès dans le Pare-feu Windows</h3>
+  <ul>
+    <li>Lors du premier lancement, Windows peut bloquer Apache ou MySQL via le pare-feu.</li>
+    <li>Dans la fenêtre d’alerte de sécurité Windows, cliquez sur <strong>Autoriser l’accès</strong> pour ces programmes.</li>
+    <li>Si vous ne voyez pas cette fenêtre ou si vous souhaitez vérifier manuellement :
+      <ol>
+        <li>Ouvrez le <em>Panneau de configuration</em>.</li>
+        <li>Allez dans <strong>Système et sécurité &gt; Pare-feu Windows Defender &gt; Autoriser une application ou une fonctionnalité via le Pare-feu Windows Defender</strong>.</li>
+        <li>Cliquez sur <em>Modifier les paramètres</em>.</li>
+        <li>Recherchez <code>Apache HTTP Server</code>, <code>MySQL</code>, ou les exécutables de Laragon.</li>
+        <li>Cochez les cases pour les réseaux privés et publics.</li>
+      </ol>
+    </li>
+  </ul>
+
+  <h3>10.3 Permissions des dossiers</h3>
+  <ul>
+    <li>Assurez-vous que votre utilisateur Windows a les droits en lecture/écriture sur le dossier d’installation (ex : <code>C:\xampp</code>, <code>C:\wamp64</code>, <code>C:\laragon</code>).</li>
+    <li>Pour vérifier/modifier :
+      <ul>
+        <li>Clic droit sur le dossier > <em>Propriétés</em> > onglet <em>Sécurité</em>.</li>
+        <li>Sélectionnez votre utilisateur puis cliquez sur <em>Modifier</em>.</li>
+        <li>Activez <strong>Contrôle total</strong> et <strong>Modifier</strong> si ce n’est pas déjà fait.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>10.4 Désactiver temporairement le contrôle de compte utilisateur (UAC) (optionnel)</h3>
+  <p>Parfois, UAC peut empêcher certains programmes de fonctionner correctement. Si vous rencontrez des problèmes persistants :</p>
+  <ol>
+    <li>Ouvrez <code>Paramètres &gt; Comptes &gt; Options de connexion &gt; Paramètres de contrôle de compte utilisateur</code>.</li>
+    <li>Baissez le niveau à <em>Ne jamais m’avertir</em>.</li>
+    <li>Redémarrez l’ordinateur.</li>
+  </ol>
+  <p class="warning">⚠️ Ce réglage réduit la sécurité de Windows, remettez-le à son niveau initial après installation.</p>
+</section>
+
+
+  <section>
+    <h2>9. Conseils supplémentaires</h2>
+    <ul>
+      <li>Sauvegardez vos bases de données MySQL avant toute désinstallation.</li>
+      <li>Gardez une copie de vos projets web (dans <code>www</code> ou <code>htdocs</code>).</li>
+      <li>Vérifiez les fichiers <code>php.ini</code> et <code>httpd.conf</code> si vous avez des configurations personnalisées.</li>
+      <li>Pour éviter les conflits, ne lancez qu’un seul serveur local à la fois.</li>
+      <li>Surveillez les ports utilisés si vous avez plusieurs outils installés.</li>
+    </ul>
+  </section>
+
+<script>
+  const btnContrast = document.getElementById('btn-contrast');
+  const btnDaltonien = document.getElementById('btn-daltonien');
+  btnContrast.onclick = () => {
+    document.body.classList.toggle('high-contrast');
+    const pressed = btnContrast.getAttribute('aria-pressed') === 'true';
+    btnContrast.setAttribute('aria-pressed', (!pressed).toString());
+  };
+  btnDaltonien.onclick = () => {
+    document.body.classList.toggle('daltonien');
+    const pressed = btnDaltonien.getAttribute('aria-pressed') === 'true';
+    btnDaltonien.setAttribute('aria-pressed', (!pressed).toString());
+  };
+</script>
+
+</body>
+</html>
